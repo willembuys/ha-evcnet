@@ -78,7 +78,7 @@ For each charging station, the integration creates:
 - **Status Code**: Raw status code from the charging station
 - **Total Energy**: Total energy consumed (kWh)
 - **Last Logging Update**: shows when the logging was updated. Contains attribute **entries** with 50 logging entries per channel. Can be converted to markdown in the dashboard to show a list.
-- **Charge Spot Internal kWh meter**: exposes the value of internal energy meter of the charge spot in kWh, with 3 decimals. This is only updated after a session ends.
+- **Charge Spot Internal kWh meter**: exposes the value of internal energy meter of the charge spot in kWh, with 3 decimals. This is only updated after a session ends. Requires a commit transaction (after a charging session ends) in the logs before the value can be set.
 
 ### Switch
 

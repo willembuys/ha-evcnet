@@ -272,6 +272,31 @@ class EvcNetCoordinator(DataUpdateCoordinator[dict[str, EvcSpotData]]):
                     meter_stop_kwh = self._extract_meter_stop_kwh(
                         logging_data
                     )
+                    
+                    if meter_stop_kwh is not None:
+                        entry = self.hass.config_entries.async_entries(
+                            DOMAIN
+                        )[0]
+
+                        meters = dict(
+                            entry.options.get(
+                                CONF_LAST_METER_KWH,
+                                {},
+                            )
+                        )
+
+                        previous_value = meters.get(spot_id)
+
+                        if previous_value != meter_stop_kwh:
+                            meters[spot_id] = meter_stop_kwh
+
+                            self.hass.config_entries.async_update_entry(
+                                entry,
+                                options={
+                                    **entry.options,
+                                    CONF_LAST_METER_KWH: meters,
+                                },
+                            )
 
                     if meter_stop_kwh is not None:
                         _LOGGER.debug(
@@ -336,13 +361,26 @@ class EvcNetCoordinator(DataUpdateCoordinator[dict[str, EvcSpotData]]):
                         logging_data
                     )
 
-            if (
-                meter_stop_kwh is None
-                and spot_id in self.data
-            ):
-                meter_stop_kwh = (
-                    self.data[spot_id].meter_stop_kwh
+            if meter_stop_kwh is None:
+                previous_spot = (
+                    self.data.get(spot_id)
+                    if self.data
+                    else None
                 )
+
+                if previous_spot and previous_spot.meter_stop_kwh is not None:
+                    meter_stop_kwh = previous_spot.meter_stop_kwh
+                else:
+                    entry = self.hass.config_entries.async_entries(
+                        DOMAIN
+                    )[0]
+
+                    stored_meters = entry.options.get(
+                        CONF_LAST_METER_KWH,
+                        {},
+                    )
+
+                    meter_stop_kwh = stored_meters.get(spot_id)
 
             return EvcSpotData(
                 info=spot,

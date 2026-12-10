@@ -8,9 +8,10 @@ CONF_SELECTED_CARD_IDS = "selected_card_ids"
 CONF_SELECTED_CHANNEL_IDS = "selected_channel_ids"
 CONF_KNOWN_CARD_IDS = "known_card_ids"
 CONF_DEFAULT_CARD_IDS = "default_card_ids"
+CONF_LAST_METER_KWH = "last_meter_kwh"
 
 # Default values
-DEFAULT_BASE_URL = "https://50five-snl.evc-net.com"
+DEFAULT_BASE_URL = "https://arvalbe.evc-net.com"
 DEFAULT_SCAN_INTERVAL = 60  # seconds
 LOG_ROW_LIMIT = 50  # Max number of log entries to process/display
 
