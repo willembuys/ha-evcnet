@@ -14,6 +14,7 @@ from homeassistant.util import dt as dt_util
 from .api import AuthenticationError, EvcNetApiClient
 from .const import (
     CONF_KNOWN_CARD_IDS,
+    CONF_LAST_METER_KWH,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     KEY_CARDID,
