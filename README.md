@@ -6,6 +6,7 @@ This custom integration allows you to monitor and control your EVC-net (Last Mil
 
 **Important Notice**: This integration adds extra functionality on top of the integration maintained by [Wilbiev](https://github.com/wilbiev/evcnet), which in turn is a based on the code of [Platzii](https://github.com/Platzii/homeassistant-evcnet). Choices can be made out of the available cards and channels per spot which are automatically detected. The integration works for the following EvcNet-endpoints:
 
+- 50five: (`50five.evc-net.com`)
 - 50five AT: (`50five-sat.evc-net.com`)
 - 50five BELUX: (`50five-sbelux.evc-net.com`)
 - 50five DE: (`50five-sde.evc-net.com`)
@@ -32,7 +33,7 @@ From version 1.1.4 onwards two factor authentication with OTP is supported.
 1. Make sure [HACS](https://hacs.xyz/) is installed
 2. Add this repository as a custom repository in HACS:
    - Go to HACS → Integrations → ⋮ (top right) → Custom repositories
-   - Add `https://github.com/wilbiev/evcnet` as Integration
+   - Add `https://github.com/willembuys/ha-evcnet` as Integration
 3. Click Install
 4. Restart Home Assistant
 
@@ -47,7 +48,7 @@ From version 1.1.4 onwards two factor authentication with OTP is supported.
 2. Click "+ Add Integration"
 3. Search for "EVC-net (Last Mile Solutions)"
 4. Enter your credentials:
-   - **Base URL**: Default is `https://50five-snl.evc-net.com`
+   - **Base URL**: Default is `https://arvalbe.evc-net.com`
    - **Email**: Your EVC-net account email
    - **Password**: Your EVC-net account password
 
@@ -261,7 +262,7 @@ logger:
 
 ## Support
 
-Report issues at: https://github.com/wilbiev/evcnet/issues
+Report issues at: https://github.com/willembuys/ha-evcnet/issues
 
 ## License
 
